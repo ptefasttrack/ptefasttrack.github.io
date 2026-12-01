@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فرم مشاوره و تعیین سطح | Pte_fasttrack</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#cfdad3;--g2:#dfe4dc;--bg:#eef1ee;--card:#f8faf8;--ink:#1f2623;--mute:#6b7872;--gold:#4f6b5d;--line:#d3dbd5;--err:#b3382c;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#24362d;--g2:#1b2923;--bg:#141a17;--card:#1c2420;--ink:#e8eeea;--mute:#93a199;--gold:#8fb3a0;--line:#2f3b35;--err:#ef7b6e;--on:#10201a}}
+:root[data-theme="dark"]{--g1:#24362d;--g2:#1b2923;--bg:#141a17;--card:#1c2420;--ink:#e8eeea;--mute:#93a199;--gold:#8fb3a0;--line:#2f3b35;--err:#ef7b6e;--on:#10201a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(900px 520px at 100% -8%,var(--g1),transparent 62%),radial-gradient(760px 520px at -10% 108%,var(--g2),transparent 62%);background-attachment:fixed;color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9}
+main{max-width:520px;margin:0 auto;padding:28px 18px 40px}
+.logo{width:150px;height:150px;margin:0 auto 10px;border-radius:36px;display:grid;place-items:center;background:linear-gradient(145deg,#6f8c7b,#35493f);box-shadow:0 10px 26px rgba(53,73,63,.3)}
+.logo img{width:112px;height:auto;display:block}
+.gname{direction:ltr;text-align:center;font-weight:800;font-size:28px;color:var(--gold);letter-spacing:.02em;margin:0 0 2px}
+.links{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px;font-size:16px;color:var(--ink);font-weight:800;text-align:center}
+.links span{margin-bottom:2px}
+.links a{display:flex;align-items:center;gap:12px;width:100%;max-width:340px;padding:12px 20px;border-radius:16px;background:#d95a00;color:#fff;text-decoration:none;font-weight:800;font-size:17px;box-shadow:0 6px 16px rgba(217,90,0,.28)}
+.links a svg{width:26px;height:26px;flex:none}
+.links a b{font-weight:800}
+.tel{display:block;width:max-content;margin:0 auto 20px;padding:6px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--gold);font-weight:800;font-size:18px;text-decoration:none;letter-spacing:.03em}
+.brand{text-align:center;letter-spacing:.35em;color:var(--gold);font-weight:600;font-size:14px;direction:ltr}
+.sub{text-align:center;color:var(--mute);font-size:14px;margin:4px 0 18px}
+h1{text-align:center;font-size:32px;font-weight:800;margin:0 0 8px}
+.lead{text-align:center;color:var(--mute);font-size:15px;margin:0 0 24px}
+.lead b{color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-bottom:22px}
+.steps div{padding:14px 6px;text-align:center;font-size:13px;color:var(--mute);border-inline-start:1px solid var(--line)}
+.steps div:first-child{border-inline-start:0}
+.steps span{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 6px;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-weight:800}
+form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px 20px}
+h2{font-size:20px;margin:0 0 4px}
+.hint{color:var(--mute);font-size:13px;margin:0 0 16px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label i{color:var(--err);font-style:normal}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row.one{grid-template-columns:1fr}
+.chk{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;padding:0;margin:0;border:0;-webkit-appearance:checkbox;appearance:auto;accent-color:var(--gold);flex:none}
+#test{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--bg)}
+#test .t{font-size:13px;color:var(--mute);margin:0 0 10px}
+.q{direction:ltr;text-align:left;margin:0 0 16px;font-size:15px;line-height:1.6}
+.q p{margin:0 0 6px;font-weight:600}
+.q label{display:flex;gap:8px;align-items:center;margin:0;padding:6px 0;font-weight:400;font-size:15px}
+.q input{width:auto;flex:none;accent-color:var(--gold)}
+button{width:100%;margin-top:22px;font:inherit;font-weight:800;font-size:17px;color:var(--on);background:var(--gold);border:0;border-radius:16px;padding:14px;cursor:pointer}
+.msg{margin-top:12px;font-size:13px;color:var(--mute);text-align:center;min-height:1.5em}
+
+
+.pbox{width:22px;height:22px;margin:18px 0 0 10px;vertical-align:middle;padding:0;border:0;-webkit-appearance:checkbox;appearance:auto;accent-color:var(--gold)}
+.plabel{display:inline-block;margin:18px 0 0;vertical-align:middle;font-weight:600;font-size:15px;cursor:pointer}
+#test{display:none}
+#place:checked ~ #test{display:block}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><img alt="PTE Fasttrack" width="120" height="104" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADPCAMAAAD8p6zYAAADAFBMVEUAAAD///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABnduxjAAAAAXRSTlMAQObYZgAABXBJREFUeNrtndtu5SAMRdn//9OjjmbUJGCDzc0Y81KpSU9YMfjOaUq7Bn7G35/J+cBruAdGedzG65YYzLiN9z5g3MaL23idEaNhpNuIU4g4gH3xeiJGAPsmRgAHcAAHcACHHQ5HyzhwhIfeiSPFE8ABHMABHMCjoe4yS+y0XcqXnbhPXi3xyTpJo7iO1sFXALfO3iUvxNb4eJdCSny8CzXy9mNcxkEL4iAXWfBHTmKCMaY7gAP4iE0s8M7cEF+mtuBSUXv1PuTAp7uXUmK4BYbXkEkGDPgXMer3JkfETx4veTyG44vuJK+F7nEdcIg4gL0RpxBxiNgZcbqNOAWxd+J0G3FKlyGn24gDOJa0M60VWjrscAAHcAAHcERLkfKIpNYc3KOAgauAgauAMW7cxovLcA8ABq4CBu4CxoxxGa5dYswbl+FaRMaCMWCGj7max1VRP/7q2xd2Bq4M/XXvB9g17qvX8Uze9oml/99C8BQ0POM+f9PLawv3dS2789nU6mHzfi7md3abN1u66tt7nt96Jm+LvZ0CbE5Xve8p3d2zpO2pZswEtuho/GrgFmAciZvrZNZ3hNIsGcEt6KjUAJyq3w1kkze78nGiqsAQ8S6GZ1/6a1pNwEkMvFji/Bp7TesD/Cv+pA0OiTvX8xYSGPm1cnAoETF/4xpL9MakhF4HRj/wcOj8s7N5Fx9KvwMF8EI9Xn7ZVQFnb4GYpVRFz+bmdu5ntQE6kzOUt5OZDHWRpy2gWaxTgNXUTGRPLV47wArsaiIjBxZtzRXAAmjOZSYt0Lxayux6TC1HgWwTzys7jdsgwt37Be4JfsTznFl7Kz+PA8ZMAY9fPfxq/tQLiALg3CrqlLdJbd5Kdn1JzXhRWTo3RCXFuWQuK4jZCsITeFmVfyUuqbNWDb17qd3Pm4F1ukKSXC46HxuBVRWathQ4421t5FV9L2FrbbdmofaMzD/CMGCqqmuKV7A3K8B0Grh5blOVlrAVob1GpAae5gdy4k4QAle0sCyHjMm8/9ZRS4KVv0R/vr5nZ7JryUI3JzSKdwgUy2JXmtzVFHD9F2knbpOJQKqUAdiP63HjJpkklS9ZBqZ2tCleceWBXtJ0UscIrur103uYLHVbwe0ydCh/V2kpNoAV3MGWvWjC1HvGLDBbMhE9YcXJj+4HVGpE8szI5DBqSCd5DdgObm9oCq4MKArvFh5jGtE6/93Pyir7uuB/GLDqMxefUtM/iw0PbUpXKeLnwmV6c4zyikX8bksox4eGceUppneVnq+iWMSVPLjQd5J7VUK/Ku0YsiMIr6WbB4wmVXMlkdPqZLydrVPEy2au6M35FLC0E2U3bkvlgUtaPk972l/NKW+yIJOUsk0wAhcLKg/lf0j56UvQnIXVarY1ZpgEfh1AkB7dBQzYaboahk/XcvmIiTjC36zZmEMmT8/5LfD8fMkk6S6oPHBauqfb1cRqZg0U88LVffSWaL/KqJq8Emxfa9JtcJfKFRV949Iet4Qwt1XbxR2dMrWa6WNA1VZ0omTWfIhyj3RRsC1UOYxJY7A+ZvHirsVMAxdjoHaftvsbWOboKupcKnW+RJwF6uGdoavKXx9AAmvSXobESwETJ4h6MptGcNuBx4SlBhwN+ihjFWx2SX6Oo0Fu4d3d+DMbWDK/eCvw3OxWWXsyJ4hW8S5JTSYOeNl5qQUNO3yroDIRaVC6pMlBk99xIi7TJlfyO1bF3yaAZ4tga79OsSdl6tpem55r9RmhrqTYWM1i4K7Ix4J4OeAp4d52XL3vhFHQ24ukosl2yxpH8Xav7xNxKWp3q7lpV8OpeDUL3AdtMzRc8ZILHH5xWWPtFpeTtV/caf73UdjporEb9w/9UCyjOHPWQAAAAABJRU5ErkJggg=="></div>
+  <div class="gname">Pte_fasttrack</div>
+  <p class="sub" style="color:var(--ink);font-weight:600;margin:6px 0 2px">برگزارکننده جامع‌ترین و به‌روزترین دوره‌های آنلاین PTE</p>
+  <p class="sub" style="margin:0 0 12px">مؤسس: میعاد شمس ملکی</p>
+  <a class="tel" href="tel:09376507412" dir="ltr">☎ 09376507412</a>
+  <p class="lead">در صورت نیاز به مشاوره فرم زیر را پر کنید تا در کوتاه‌ترین زمان ممکن پاسخگوی شما باشیم.</p>
+
+  <form id="f" novalidate>
+    <h2>مشخصات متقاضی</h2>
+    <p class="hint">کمتر از یک دقیقه طول می‌کشه.</p>
+
+    <label for="name">نام و نام خانوادگی <i>*</i></label>
+    <input id="name" required placeholder="مثلاً سارا محمدی" autocomplete="name">
+
+    <label for="phone">شماره تماس <i>*</i></label>
+    <input id="phone" required type="tel" inputmode="tel" placeholder="09xxxxxxxxx" dir="ltr" style="text-align:right" autocomplete="tel">
+
+    <div class="row">
+      <div>
+        <label for="age">سن</label>
+        <select id="age"><option value="">انتخاب کنید</option><option>۱۸</option><option>۱۹</option><option>۲۰</option><option>۲۱</option><option>۲۲</option><option>۲۳</option><option>۲۴</option><option>۲۵</option><option>۲۶</option><option>۲۷</option><option>۲۸</option><option>۲۹</option><option>۳۰</option><option>۳۱</option><option>۳۲</option><option>۳۳</option><option>۳۴</option><option>۳۵</option><option>۳۶</option><option>۳۷</option><option>۳۸</option><option>۳۹</option><option>۴۰</option><option>۴۱</option><option>۴۲</option><option>۴۳</option><option>۴۴</option><option>۴۵</option><option>۴۶</option><option>۴۷</option><option>۴۸</option><option>۴۹</option><option>۵۰</option></select>
+      </div>
+      <div>
+        <label for="edu">تحصیلات</label>
+        <select id="edu">
+          <option value="">انتخاب کنید</option>
+          <option>دیپلم</option>
+          <option>کاردانی</option>
+          <option>کارشناسی</option>
+          <option>کارشناسی ارشد</option>
+          <option>دکتری</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="level">سطح زبان فعلی</label>
+    <select id="level">
+      <option value="">انتخاب کنید</option>
+      <option>مبتدی (A1–A2)</option>
+      <option>متوسط (B1)</option>
+      <option>بالاتر از متوسط (B2)</option>
+      <option>پیشرفته (C1 به بالا)</option>
+      <option>نمی‌دانم</option>
+    </select>
+
+    <label for="exam">آزمون مورد نظر <i>*</i></label>
+    <select id="exam" required>
+      <option value="">انتخاب کنید</option>
+      <option>PTE Core</option>
+      <option>PTE Academic</option>
+      <option>LanguageCert</option>
+      <option>CELPIP</option>
+      <option>IELTS</option>
+    </select>
+
+    <div class="row one">
+      <div>
+        <label for="target">نمره هدف</label>
+        <select id="target"><option value="">انتخاب کنید</option><option>معادل آیلتس ۶</option><option>معادل آیلتس ۷</option><option>معادل آیلتس ۸</option><option>نمره Overall مورد نیاز برای ویزای تحصیلی</option></select>
+      </div>
+      <div>
+        <label for="deadline">ددلاین آزمون</label>
+        <input id="deadline" placeholder="مثلاً ۲ ماه دیگر">
+      </div>
+    </div>
+
+    <label for="history">سابقه آزمون‌های بین‌المللی</label>
+    <textarea id="history" rows="3" placeholder="مثلاً IELTS با نمره ۶ در سال ۱۴۰۳، یا «ندارم»"></textarea>
+
+    <input type="checkbox" id="place" class="pbox"><label class="plabel" for="place">درخواست تعیین سطح دارم</label>
+    <div id="test"><p class="t">به سوال‌ها جواب بده؛ هر سوالی را نمی‌دانی خالی بگذار و حدس نزن. نتیجه در متن تلگرام هم می‌آید.</p><div class="q"><p>1. My sister and I ____ from Scotland.</p><label><input type="radio" name="q0" value="0">we are</label><label><input type="radio" name="q0" value="1">am</label><label><input type="radio" name="q0" value="2">are</label><label><input type="radio" name="q0" value="3">is</label></div><div class="q"><p>2. They ____ in London.</p><label><input type="radio" name="q1" value="0">no live</label><label><input type="radio" name="q1" value="1">don’t live</label><label><input type="radio" name="q1" value="2">live not</label><label><input type="radio" name="q1" value="3">doesn’t live</label></div><div class="q"><p>3. Where are Geoff and Anne?</p><label><input type="radio" name="q2" value="0">They’re siting</label><label><input type="radio" name="q2" value="1">They sitting</label><label><input type="radio" name="q2" value="2">There sitting</label><label><input type="radio" name="q2" value="3">They’re sitting</label></div><div class="q"><p>4. What ____ do tomorrow?</p><label><input type="radio" name="q3" value="0">You are going to</label><label><input type="radio" name="q3" value="1">are you going</label><label><input type="radio" name="q3" value="2">you are going</label><label><input type="radio" name="q3" value="3">are you going to</label></div><div class="q"><p>5. ____ close the window please.</p><label><input type="radio" name="q4" value="0">No</label><label><input type="radio" name="q4" value="1">Not</label><label><input type="radio" name="q4" value="2">Don’t</label><label><input type="radio" name="q4" value="3">You don’t</label></div><div class="q"><p>6. They ____ last week.</p><label><input type="radio" name="q5" value="0">didn’t come</label><label><input type="radio" name="q5" value="1">came not</label><label><input type="radio" name="q5" value="2">don’t came</label><label><input type="radio" name="q5" value="3">didn’t came</label></div><div class="q"><p>7. Joe was thirsty so I made ____.</p><label><input type="radio" name="q6" value="0">a cup of tea to him</label><label><input type="radio" name="q6" value="1">him a cup of tea</label><label><input type="radio" name="q6" value="2">for him a cup of tea</label><label><input type="radio" name="q6" value="3">to him a cup of tea</label></div><div class="q"><p>8. Do you know that girl? ____ is her name?</p><label><input type="radio" name="q7" value="0">What</label><label><input type="radio" name="q7" value="1">who</label><label><input type="radio" name="q7" value="2">how</label><label><input type="radio" name="q7" value="3">which</label></div><div class="q"><p>9. Marc lives in Paris, ____</p><label><input type="radio" name="q8" value="0">isn’t it?</label><label><input type="radio" name="q8" value="1">doesn’t he?</label><label><input type="radio" name="q8" value="2">isn’t he?</label><label><input type="radio" name="q8" value="3">don’t he?</label></div><div class="q"><p>10. In the photo Tom looks ____ his friends.</p><label><input type="radio" name="q9" value="0">happier that</label><label><input type="radio" name="q9" value="1">happier than</label><label><input type="radio" name="q9" value="2">more happy than</label><label><input type="radio" name="q9" value="3">more happy</label></div><div class="q"><p>11. I’m a vegetarian. I ____ meat since I was a child.</p><label><input type="radio" name="q10" value="0">haven’t eaten</label><label><input type="radio" name="q10" value="1">don’t eat</label><label><input type="radio" name="q10" value="2">haven’t been eating</label><label><input type="radio" name="q10" value="3">am not eating</label></div><div class="q"><p>12. Jack doesn’t speak French and ____</p><label><input type="radio" name="q11" value="0">Jill doesn’t neither</label><label><input type="radio" name="q11" value="1">Jill neither</label><label><input type="radio" name="q11" value="2">neither Jill</label><label><input type="radio" name="q11" value="3">neither does Jill</label></div><div class="q"><p>13. When Philip was at school, he ____ speak French quite well.</p><label><input type="radio" name="q12" value="0">was able</label><label><input type="radio" name="q12" value="1">could</label><label><input type="radio" name="q12" value="2">able to</label><label><input type="radio" name="q12" value="3">can</label></div><div class="q"><p>14. ____ go to the supermarket after work.</p><label><input type="radio" name="q13" value="0">I’ve got to</label><label><input type="radio" name="q13" value="1">I’ve get to</label><label><input type="radio" name="q13" value="2">I was getting to</label><label><input type="radio" name="q13" value="3">I have got</label></div><div class="q"><p>15. In my opinion, you ____ smoke so much.</p><label><input type="radio" name="q14" value="0">shouldn’t to</label><label><input type="radio" name="q14" value="1">shouldn’t</label><label><input type="radio" name="q14" value="2">needn’t</label><label><input type="radio" name="q14" value="3">don’t have to</label></div><div class="q"><p>16. Fiat ____ a group of Italian businessmen.</p><label><input type="radio" name="q15" value="0">is started for</label><label><input type="radio" name="q15" value="1">is started by</label><label><input type="radio" name="q15" value="2">was started by</label><label><input type="radio" name="q15" value="3">was started for</label></div><div class="q"><p>17. What did you do while ____ for the others to come?</p><label><input type="radio" name="q16" value="0">were you waiting</label><label><input type="radio" name="q16" value="1">you were waiting</label><label><input type="radio" name="q16" value="2">had you been waiting</label><label><input type="radio" name="q16" value="3">you had been waiting</label></div><div class="q"><p>18. ‘Shall we meet at 7 o’clock?’ ‘No, I’ll still ____ then.’</p><label><input type="radio" name="q17" value="0">work</label><label><input type="radio" name="q17" value="1">have worked</label><label><input type="radio" name="q17" value="2">be working</label><label><input type="radio" name="q17" value="3">have been working</label></div><div class="q"><p>19. There are a ____ websites dealing with this issue.</p><label><input type="radio" name="q18" value="0">lots</label><label><input type="radio" name="q18" value="1">lots of</label><label><input type="radio" name="q18" value="2">lot</label><label><input type="radio" name="q18" value="3">lot of</label></div><div class="q"><p>20. I don’t believe ____ ghosts!</p><label><input type="radio" name="q19" value="0">at</label><label><input type="radio" name="q19" value="1">for</label><label><input type="radio" name="q19" value="2">in</label><label><input type="radio" name="q19" value="3">on</label></div><div class="q"><p>21. What time ____?</p><label><input type="radio" name="q20" value="0">the train will leave</label><label><input type="radio" name="q20" value="1">does the train leave</label><label><input type="radio" name="q20" value="2">will the train have been leaving</label><label><input type="radio" name="q20" value="3">is leaving the train</label></div><div class="q"><p>22. Isn’t that Tim, the boy ____ father owns a huge yacht?</p><label><input type="radio" name="q21" value="0">whose</label><label><input type="radio" name="q21" value="1">his</label><label><input type="radio" name="q21" value="2">which</label><label><input type="radio" name="q21" value="3">that</label></div><div class="q"><p>23. ‘What did Maria ask you?’ ‘She asked me ____ I had ever been abroad.’</p><label><input type="radio" name="q22" value="0">that</label><label><input type="radio" name="q22" value="1">whether</label><label><input type="radio" name="q22" value="2">for</label><label><input type="radio" name="q22" value="3">about</label></div><div class="q"><p>24. ____ a uniform when you were at school?</p><label><input type="radio" name="q23" value="0">Must you have worn</label><label><input type="radio" name="q23" value="1">Must you wear</label><label><input type="radio" name="q23" value="2">Had you to wear</label><label><input type="radio" name="q23" value="3">Did you have to wear</label></div><div class="q"><p>25. By 8 o’clock tonight, ____ computer games for over 12 hours.</p><label><input type="radio" name="q24" value="0">you’ll play</label><label><input type="radio" name="q24" value="1">you’ll be playing</label><label><input type="radio" name="q24" value="2">you have played</label><label><input type="radio" name="q24" value="3">you’ll have been playing</label></div><div class="q"><p>26. If you ____ iron, it starts to get red hot and then white hot.</p><label><input type="radio" name="q25" value="0">would heat</label><label><input type="radio" name="q25" value="1">heated</label><label><input type="radio" name="q25" value="2">heat</label><label><input type="radio" name="q25" value="3">will heat</label></div><div class="q"><p>27. The man could have been sent to prison if the judge ____ his story.</p><label><input type="radio" name="q26" value="0">wouldn’t have believe</label><label><input type="radio" name="q26" value="1">wasn’t believing</label><label><input type="radio" name="q26" value="2">wouldn’t believe</label><label><input type="radio" name="q26" value="3">hadn’t believed</label></div><div class="q"><p>28. If you ____ so bad-tempered, Julie wouldn’t have got annoyed with you.</p><label><input type="radio" name="q27" value="0">haven’t been</label><label><input type="radio" name="q27" value="1">weren’t</label><label><input type="radio" name="q27" value="2">wouldn’t have been</label><label><input type="radio" name="q27" value="3">won’t have been</label></div><div class="q"><p>29. ‘Why did you get the bus to work?’ ‘I’m having my car ____ at the moment.’</p><label><input type="radio" name="q28" value="0">servicing</label><label><input type="radio" name="q28" value="1">serviced</label><label><input type="radio" name="q28" value="2">to service</label><label><input type="radio" name="q28" value="3">to be serviced</label></div><div class="q"><p>30. It’s very kind of you to bring some cakes with you but you really ____ to.</p><label><input type="radio" name="q29" value="0">didn’t need</label><label><input type="radio" name="q29" value="1">needn’t have</label><label><input type="radio" name="q29" value="2">needn’t</label><label><input type="radio" name="q29" value="3">not need</label></div><div class="q"><p>31. Mr. Anderson refused ____ the policeman into his house.</p><label><input type="radio" name="q30" value="0">allowing</label><label><input type="radio" name="q30" value="1">to allowing</label><label><input type="radio" name="q30" value="2">that he allowed</label><label><input type="radio" name="q30" value="3">to allow</label></div><div class="q"><p>32. I wish ____ about work all the time. It’s so boring.</p><label><input type="radio" name="q31" value="0">you don’t talk</label><label><input type="radio" name="q31" value="1">you not talk</label><label><input type="radio" name="q31" value="2">you wouldn’t talk</label><label><input type="radio" name="q31" value="3">you hadn’t talk</label></div><div class="q"><p>33. My brother and I ____ to chew gum when we were young.</p><label><input type="radio" name="q32" value="0">wasn’t allowed</label><label><input type="radio" name="q32" value="1">have never been allowed</label><label><input type="radio" name="q32" value="2">didn’t have allowed</label><label><input type="radio" name="q32" value="3">were never allowed</label></div><div class="q"><p>34. We ____ the living room repainted so it’s probably best if we go into the kitchen.</p><label><input type="radio" name="q33" value="0">had been</label><label><input type="radio" name="q33" value="1">are having</label><label><input type="radio" name="q33" value="2">have</label><label><input type="radio" name="q33" value="3">had</label></div><div class="q"><p>35. We ____ on the beach now if we hadn’t missed the plane.</p><label><input type="radio" name="q34" value="0">might have lain</label><label><input type="radio" name="q34" value="1">would lie</label><label><input type="radio" name="q34" value="2">could be lying</label><label><input type="radio" name="q34" value="3">would have lain</label></div><div class="q"><p>36. It would have been a great journey, ____ we not got lost along the way.</p><label><input type="radio" name="q35" value="0">had</label><label><input type="radio" name="q35" value="1">would</label><label><input type="radio" name="q35" value="2">should</label><label><input type="radio" name="q35" value="3">might</label></div><div class="q"><p>37. This story would have been unforgettable ____ the ending.</p><label><input type="radio" name="q36" value="0">had it not been for</label><label><input type="radio" name="q36" value="1">it had not been for</label><label><input type="radio" name="q36" value="2">it hadn’t been for</label><label><input type="radio" name="q36" value="3">hadn’t it been for</label></div><div class="q"><p>38. If I were you, I ____ Mr. Smith to get prepared for another lecture.</p><label><input type="radio" name="q37" value="0">asked</label><label><input type="radio" name="q37" value="1">would have been asked</label><label><input type="radio" name="q37" value="2">would have asked</label><label><input type="radio" name="q37" value="3">could be asked</label></div><div class="q"><p>39. ____ the meeting, we would have had no idea of the council’s plans.</p><label><input type="radio" name="q38" value="0">Hadn’t we attended</label><label><input type="radio" name="q38" value="1">Had we not attended</label><label><input type="radio" name="q38" value="2">Hadn’t we been attending</label><label><input type="radio" name="q38" value="3">Hadn’t we not been attending</label></div><div class="q"><p>40. He takes great pleasure in assisting ____.</p><label><input type="radio" name="q39" value="0">the poor</label><label><input type="radio" name="q39" value="1">poor</label><label><input type="radio" name="q39" value="2">poorest</label><label><input type="radio" name="q39" value="3">poorer</label></div><div class="q"><p>41. It’s high time ____ up to your responsibilities as a parent.</p><label><input type="radio" name="q40" value="0">to face</label><label><input type="radio" name="q40" value="1">you face</label><label><input type="radio" name="q40" value="2">you have faced</label><label><input type="radio" name="q40" value="3">you faced</label></div><div class="q"><p>42. ____ any heavier, we’d never have made it on time.</p><label><input type="radio" name="q41" value="0">Were the traffic</label><label><input type="radio" name="q41" value="1">Had the traffic been</label><label><input type="radio" name="q41" value="2">Should the traffic be</label><label><input type="radio" name="q41" value="3">Be the traffic</label></div><div class="q"><p>43. I’d rather you ____ anything for tonight, but I suppose it’s too late to change things now.</p><label><input type="radio" name="q42" value="0">not arrange</label><label><input type="radio" name="q42" value="1">didn’t arrange</label><label><input type="radio" name="q42" value="2">don’t arrange</label><label><input type="radio" name="q42" value="3">hadn’t arranged</label></div><div class="q"><p>44. The speaker ____ the audience’s attention to the numbers on the screen.</p><label><input type="radio" name="q43" value="0">pulled</label><label><input type="radio" name="q43" value="1">got</label><label><input type="radio" name="q43" value="2">drew</label><label><input type="radio" name="q43" value="3">made</label></div><div class="q"><p>45. It’s very important in today’s world to be able to ____ a foreign language.</p><label><input type="radio" name="q44" value="0">say</label><label><input type="radio" name="q44" value="1">speak</label><label><input type="radio" name="q44" value="2">talk</label><label><input type="radio" name="q44" value="3">tell</label></div><div class="q"><p>46. I ____ sight of the robber just before he disappeared around the corner.</p><label><input type="radio" name="q45" value="0">caught</label><label><input type="radio" name="q45" value="1">got</label><label><input type="radio" name="q45" value="2">took</label><label><input type="radio" name="q45" value="3">had</label></div><div class="q"><p>47. When Ed finally ____ at the age of 65, after 40 years in the same company, they gave him a watch.</p><label><input type="radio" name="q46" value="0">resigned</label><label><input type="radio" name="q46" value="1">promoted</label><label><input type="radio" name="q46" value="2">retired</label><label><input type="radio" name="q46" value="3">fired</label></div><div class="q"><p>48. Most people who work in the centre of London ____ from the suburbs every morning.</p><label><input type="radio" name="q47" value="0">commute</label><label><input type="radio" name="q47" value="1">deliver</label><label><input type="radio" name="q47" value="2">connect</label><label><input type="radio" name="q47" value="3">spread</label></div><div class="q"><p>49. When we start work in the morning, I usually ____ at the schedule for the whole day.</p><label><input type="radio" name="q48" value="0">glimpse</label><label><input type="radio" name="q48" value="1">watch</label><label><input type="radio" name="q48" value="2">monitor</label><label><input type="radio" name="q48" value="3">glance</label></div><div class="q"><p>50. The customer was so annoyed that he ____ the receipt in front of the manager.</p><label><input type="radio" name="q49" value="0">ripped up</label><label><input type="radio" name="q49" value="1">took over</label><label><input type="radio" name="q49" value="2">tried on</label><label><input type="radio" name="q49" value="3">wore out</label></div><p class="t" style="margin-top:18px;color:var(--ink);font-weight:600">بخش Read Aloud (الزامی): هر دو متن زیر را با صدای بلند و واضح بخوان و بعد از ارسال فرم، ویس هر دو را توی همان چت تلگرام بفرست.</p><p class="q" style="font-weight:400;margin-bottom:8px">Look at the text below. In 35 seconds, you must read this text aloud as naturally and clearly as possible. You have 40 seconds to read aloud.</p><div class="q"><p style="font-weight:400">1. Unlike the United Kingdom, which has taken a relatively restrictive approach to the possession of arms, the United States has taken a more lenient approach. In the United States, three models have evolved regarding the interpretation of the meaning of the right to bear and keep arms as delineated in the second amendment.</p></div><div class="q"><p style="font-weight:400">2. According to a peer-reviewed study medical cannabis led to “a statistically significant improvement” in quality of life, employment status, and in the reduction of the number of medications in those with Tourette’s Syndrome, in addition to improving comorbidities.</p></div><label class="chk" for="vc" style="font-size:14px"><input type="checkbox" id="vc"> ویس هر دو متن را بعد از ارسال این پیام توی تلگرام می‌فرستم</label></div>
+
+    <button type="submit">ثبت درخواست مشاوره در تلگرام</button>
+    <div class="msg" id="msg"></div>
+  </form>
+  <nav class="links">
+    <span>ما را در شبکه‌های مجازی دنبال کنید</span>
+    <a href="https://t.me/ptefasttrack" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 3.3 2.7 10.7c-1 .4-1 1.1-.2 1.3l4.9 1.5 1.9 5.8c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3-14.6c.3-1.3-.5-1.9-1.7-1.2zM9 13.4l9.9-6.2c.5-.3.9-.1.6.2l-8.1 7.3-.3 3.4z"/></svg><b>کانال تلگرام</b></a>
+    <a href="https://www.instagram.com/pte_fasttrack" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg><b>اینستاگرام</b></a>
+    <a href="http://ble.ir/pte_fasttrack" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 10.5l2.5 2.5L16 8"/></svg><b>بله</b></a>
+  </nav>
+</main>
+<script>
+(function(){
+  var TG = "Pte_fasttrack";
+  var f = document.getElementById("f"), msg = document.getElementById("msg");
+  function v(id){ return (document.getElementById(id).value || "").trim(); }
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ok = true;
+    ["name","phone","exam"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(!v(id)){ el.style.borderColor = "var(--err)"; ok = false; } else { el.style.borderColor = ""; }
+    });
+    if(!ok){ msg.textContent = "لطفاً فیلدهای ستاره‌دار را پر کنید."; return; }
+    if(document.getElementById("place").checked && !document.getElementById("vc").checked){ msg.textContent = "برای تعیین سطح، تیک ارسال ویس Read Aloud در تلگرام الزامی است."; return; }
+    var lines = [
+      "سلام، درخواست مشاوره دارم 👋",
+      "",
+      "نام: " + v("name"),
+      "شماره تماس: " + v("phone"),
+      "سن: " + (v("age") || "—"),
+      "تحصیلات: " + (v("edu") || "—"),
+      "سطح زبان: " + (v("level") || "—"),
+      "آزمون مورد نظر: " + v("exam"),
+      "نمره هدف: " + (v("target") || "—"),
+      "درخواست تعیین سطح: " + window.ptResult(),
+      "ددلاین آزمون: " + (v("deadline") || "—"),
+      "سابقه آزمون‌های بین‌المللی: " + (v("history") || "—")
+    ];
+    var text = lines.join("\n");
+    try { if(navigator.clipboard) navigator.clipboard.writeText(text); } catch(err){}
+    msg.textContent = "در حال انتقال به تلگرام… اگه پیام خودکار نیومد، متن کپی شده؛ فقط پیست کنید." + (document.getElementById("place").checked ? " فراموش نکن ویس Read Aloud را هم توی همان چت بفرستی." : "");
+    window.location.href = "https://t.me/Pte_fasttrack?text=" + encodeURIComponent(text);
+  });
+})();
+</script>
+<script>
+(function(){
+var D=[
+"My sister and I ____ from Scotland.|we are|am|are|is|2",
+"They ____ in London.|no live|don’t live|live not|doesn’t live|1",
+"Where are Geoff and Anne?|They’re siting|They sitting|There sitting|They’re sitting|3",
+"What ____ do tomorrow?|You are going to|are you going|you are going|are you going to|3",
+"____ close the window please.|No|Not|Don’t|You don’t|2",
+"They ____ last week.|didn’t come|came not|don’t came|didn’t came|0",
+"Joe was thirsty so I made ____.|a cup of tea to him|him a cup of tea|for him a cup of tea|to him a cup of tea|1",
+"Do you know that girl? ____ is her name?|What|who|how|which|0",
+"Marc lives in Paris, ____|isn’t it?|doesn’t he?|isn’t he?|don’t he?|1",
+"In the photo Tom looks ____ his friends.|happier that|happier than|more happy than|more happy|1",
+"I’m a vegetarian. I ____ meat since I was a child.|haven’t eaten|don’t eat|haven’t been eating|am not eating|0",
+"Jack doesn’t speak French and ____|Jill doesn’t neither|Jill neither|neither Jill|neither does Jill|3",
+"When Philip was at school, he ____ speak French quite well.|was able|could|able to|can|1",
+"____ go to the supermarket after work.|I’ve got to|I’ve get to|I was getting to|I have got|0",
+"In my opinion, you ____ smoke so much.|shouldn’t to|shouldn’t|needn’t|don’t have to|1",
+"Fiat ____ a group of Italian businessmen.|is started for|is started by|was started by|was started for|2",
+"What did you do while ____ for the others to come?|were you waiting|you were waiting|had you been waiting|you had been waiting|1",
+"‘Shall we meet at 7 o’clock?’ ‘No, I’ll still ____ then.’|work|have worked|be working|have been working|2",
+"There are a ____ websites dealing with this issue.|lots|lots of|lot|lot of|3",
+"I don’t believe ____ ghosts!|at|for|in|on|2",
+"What time ____?|the train will leave|does the train leave|will the train have been leaving|is leaving the train|1",
+"Isn’t that Tim, the boy ____ father owns a huge yacht?|whose|his|which|that|0",
+"‘What did Maria ask you?’ ‘She asked me ____ I had ever been abroad.’|that|whether|for|about|1",
+"____ a uniform when you were at school?|Must you have worn|Must you wear|Had you to wear|Did you have to wear|3",
+"By 8 o’clock tonight, ____ computer games for over 12 hours.|you’ll play|you’ll be playing|you have played|you’ll have been playing|3",
+"If you ____ iron, it starts to get red hot and then white hot.|would heat|heated|heat|will heat|2",
+"The man could have been sent to prison if the judge ____ his story.|wouldn’t have believe|wasn’t believing|wouldn’t believe|hadn’t believed|3",
+"If you ____ so bad-tempered, Julie wouldn’t have got annoyed with you.|haven’t been|weren’t|wouldn’t have been|won’t have been|1",
+"‘Why did you get the bus to work?’ ‘I’m having my car ____ at the moment.’|servicing|serviced|to service|to be serviced|1",
+"It’s very kind of you to bring some cakes with you but you really ____ to.|didn’t need|needn’t have|needn’t|not need|0",
+"Mr. Anderson refused ____ the policeman into his house.|allowing|to allowing|that he allowed|to allow|3",
+"I wish ____ about work all the time. It’s so boring.|you don’t talk|you not talk|you wouldn’t talk|you hadn’t talk|2",
+"My brother and I ____ to chew gum when we were young.|wasn’t allowed|have never been allowed|didn’t have allowed|were never allowed|3",
+"We ____ the living room repainted so it’s probably best if we go into the kitchen.|had been|are having|have|had|1",
+"We ____ on the beach now if we hadn’t missed the plane.|might have lain|would lie|could be lying|would have lain|2",
+"It would have been a great journey, ____ we not got lost along the way.|had|would|should|might|0",
+"This story would have been unforgettable ____ the ending.|had it not been for|it had not been for|it hadn’t been for|hadn’t it been for|0",
+"If I were you, I ____ Mr. Smith to get prepared for another lecture.|asked|would have been asked|would have asked|could be asked|2",
+"____ the meeting, we would have had no idea of the council’s plans.|Hadn’t we attended|Had we not attended|Hadn’t we been attending|Hadn’t we not been attending|1",
+"He takes great pleasure in assisting ____.|the poor|poor|poorest|poorer|0",
+"It’s high time ____ up to your responsibilities as a parent.|to face|you face|you have faced|you faced|3",
+"____ any heavier, we’d never have made it on time.|Were the traffic|Had the traffic been|Should the traffic be|Be the traffic|1",
+"I’d rather you ____ anything for tonight, but I suppose it’s too late to change things now.|not arrange|didn’t arrange|don’t arrange|hadn’t arranged|3",
+"The speaker ____ the audience’s attention to the numbers on the screen.|pulled|got|drew|made|2",
+"It’s very important in today’s world to be able to ____ a foreign language.|say|speak|talk|tell|1",
+"I ____ sight of the robber just before he disappeared around the corner.|caught|got|took|had|0",
+"When Ed finally ____ at the age of 65, after 40 years in the same company, they gave him a watch.|resigned|promoted|retired|fired|2",
+"Most people who work in the centre of London ____ from the suburbs every morning.|commute|deliver|connect|spread|0",
+"When we start work in the morning, I usually ____ at the schedule for the whole day.|glimpse|watch|monitor|glance|3",
+"The customer was so annoyed that he ____ the receipt in front of the manager.|ripped up|took over|tried on|wore out|0"
+].map(function(s){var a=s.split("|");return{q:a[0],o:a.slice(1,5),a:+a[5]};});
+var P=[[0,10],[10,23],[23,33],[33,43],[43,50]];
+var box=document.getElementById("test"),chk=document.getElementById("place"),built=true;
+var TXT=["Unlike the United Kingdom, which has taken a relatively restrictive approach to the possession of arms, the United States has taken a more lenient approach. In the United States, three models have evolved regarding the interpretation of the meaning of the right to bear and keep arms as delineated in the second amendment.","According to a peer-reviewed study medical cannabis led to “a statistically significant improvement” in quality of life, employment status, and in the reduction of the number of medications in those with Tourette’s Syndrome, in addition to improving comorbidities."];
+function build(){
+  var h='<p class="t">به سوال‌ها جواب بده؛ هر سوالی را نمی‌دانی خالی بگذار و حدس نزن. نتیجه در متن تلگرام هم می‌آید.</p>';
+  D.forEach(function(d,i){
+    h+='<div class="q"><p>'+(i+1)+'. '+d.q+'</p>';
+    d.o.forEach(function(o,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'">'+o+'</label>';});
+    h+='</div>';
+  });
+  h+='<p class="t" style="margin-top:18px;color:var(--ink);font-weight:600">بخش Read Aloud (الزامی): هر دو متن زیر را با صدای بلند و واضح بخوان و بعد از ارسال فرم، ویس هر دو را توی همان چت تلگرام بفرست.</p><p class="q" style="font-weight:400;margin-bottom:8px">Look at the text below. In 35 seconds, you must read this text aloud as naturally and clearly as possible. You have 40 seconds to read aloud.</p>';
+  TXT.forEach(function(t,i){h+='<div class="q"><p style="font-weight:400">'+(i+1)+'. '+t+'</p></div>';});
+  h+='<label class="chk" for="vc" style="font-size:14px"><input type="checkbox" id="vc"> ویس هر دو متن را بعد از ارسال این پیام توی تلگرام می‌فرستم</label>';
+  box.innerHTML=h;built=true;
+}
+function showT(){box.hidden=false;box.style.display="block";try{if(!built)build();}catch(e){box.textContent="خطا در نمایش آزمون: "+e.message;}}
+function hideT(){box.hidden=true;box.style.display="none";}
+function syncT(){if(chk.checked){showT();}else{hideT();}}
+chk.addEventListener("change",syncT);
+chk.addEventListener("click",syncT);
+window.addEventListener("pageshow",syncT);
+syncT();
+window.ptResult=function(){
+  if(!chk.checked)return "خیر";
+  var s=[0,0,0,0,0],n=0,t=0;
+  D.forEach(function(d,i){
+    var el=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!el)return;
+    n++;
+    if(+el.value===d.a){t++;P.forEach(function(p,k){if(i>=p[0]&&i<p[1])s[k]++;});}
+  });
+  if(!n)return "بله (آزمون را انجام نداد)";
+  var lv="A1";
+  if(s[0]>=6){lv="A2";if(s[1]>=8){lv="B1";if(s[2]>=6){lv="B2";if(s[3]>=6)lv="C1";}}}
+  return "بله | سطح تخمینی: "+lv+" | امتیاز کل: "+t+"/50 | A2: "+s[0]+"/10، B1: "+s[1]+"/13، B2: "+s[2]+"/10، C: "+s[3]+"/10، واژگان: "+s[4]+"/7 | ویس Read Aloud را بعد از این پیام می‌فرستم";
+};
+})();
+</script>
+</body>
+</html>
